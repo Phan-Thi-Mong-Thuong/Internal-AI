@@ -1,0 +1,3055 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ticket HUB Prototype</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/tailwind.generated.css" />
+    <link rel="stylesheet" href="css/custom.css" />
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" class="font-sans antialiased text-slate-900">
+      <section id="view-login" class="bg-[#f8f9fc] font-sans text-on-surface antialiased">
+        <main class="min-h-full w-full flex items-center justify-center p-4 md:p-8 lg:p-12">
+          <div
+            class="w-full max-w-[1040px] bg-white rounded-2xl shadow-2xl shadow-slate-900/5 overflow-hidden flex flex-col md:flex-row border border-slate-200/60 min-h-[620px]"
+          >
+            <!-- CỘT BÊN TRÁI: Tối giản, thanh lịch, xanh navy sang trọng -->
+            <div
+              class="w-full md:w-[45%] bg-[#162B4D] text-white p-8 md:p-12 lg:p-14 flex flex-col justify-between relative overflow-hidden select-none"
+            >
+              <!-- Ambient glow blobs -->
+              <div
+                class="absolute -top-24 -left-24 w-80 h-80 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"
+              ></div>
+              <div
+                class="absolute bottom-10 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"
+              ></div>
+              <div
+                class="absolute top-1/2 left-1/3 w-64 h-64 bg-blue-600/10 rounded-full blur-2xl pointer-events-none"
+              ></div>
+              <!-- 1/3 SECTION: Prominent branding header -->
+              <div class="relative z-10 flex flex-col pt-1">
+                <div class="flex items-center gap-3.5 mb-4">
+                  <div
+                    class="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#162B4D] to-[#2563EB] flex items-center justify-center shadow-lg shadow-blue-900/50 border border-blue-400/20"
+                  >
+                    <span class="material-symbols-outlined text-white text-[26px]">hub</span>
+                  </div>
+                  <h1
+                    class="whitespace-nowrap text-[clamp(1.05rem,2.1vw,1.75rem)] font-bold tracking-tight text-white leading-tight font-sans"
+                  >
+                    Internal Helpdesk AI
+                  </h1>
+                </div>
+                <p class="text-[15px] text-slate-300 font-normal leading-relaxed max-w-[340px]">
+                  Nền tảng hỗ trợ và xử lý yêu cầu nội bộ thông minh.
+                </p>
+              </div>
+              <!-- 2/3 SECTION: Rich, eye-catching isometric AI Helpdesk glowing illustration -->
+              <div class="relative z-10 my-auto flex-1 flex items-center justify-center min-h-[300px] py-4">
+                <svg
+                  class="w-full h-full max-h-[330px] overflow-visible select-none"
+                  fill="none"
+                  viewbox="0 0 420 320"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <defs>
+                    <lineargradient id="accentGlow" x1="0%" x2="100%" y1="0%" y2="100%">
+                      <stop offset="0%" stop-color="#38BDF8"></stop>
+                      <stop offset="100%" stop-color="#3B82F6"></stop>
+                    </lineargradient>
+                    <lineargradient id="cardGrad1" x1="0%" x2="100%" y1="0%" y2="100%">
+                      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.6"></stop>
+                      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.8"></stop>
+                    </lineargradient>
+                    <lineargradient id="cardGrad2" x1="0%" x2="100%" y1="0%" y2="100%">
+                      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.45"></stop>
+                      <stop offset="100%" stop-color="#1E293B" stop-opacity="0.85"></stop>
+                    </lineargradient>
+                    <lineargradient id="beamGrad" x1="0%" x2="100%" y1="0%" y2="0%">
+                      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.8"></stop>
+                      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.6"></stop>
+                      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.1"></stop>
+                    </lineargradient>
+                    <filter height="140%" id="glowFilter" width="140%" x="-20%" y="-20%">
+                      <fegaussianblur result="blur" stddeviation="6"></fegaussianblur>
+                      <fecomposite in="SourceGraphic" in2="blur" operator="over"></fecomposite>
+                    </filter>
+                    <pattern height="20" id="dotGrid" patternunits="userSpaceOnUse" width="20" x="0" y="0">
+                      <circle cx="2" cy="2" fill="#60A5FA" fill-opacity="0.15" r="1.2"></circle>
+                    </pattern>
+                  </defs>
+                  <!-- Subtle Dot Grid Background -->
+                  <rect fill="url(#dotGrid)" height="300" rx="16" width="400" x="10" y="10"></rect>
+                  <!-- Glowing Connection Cyber Waves & Neural Bus -->
+                  <path
+                    d="M40 220 C100 170 140 240 210 180 C270 120 330 210 390 140"
+                    fill="none"
+                    opacity="0.7"
+                    stroke="url(#beamGrad)"
+                    stroke-dasharray="6 4"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M60 120 C130 180 200 90 280 150 C320 180 350 160 380 190"
+                    fill="none"
+                    opacity="0.4"
+                    stroke="#38BDF8"
+                    stroke-dasharray="3 3"
+                    stroke-width="1.5"
+                  ></path>
+                  <!-- Central Isometric Ticket / AI Processing Platform -->
+                  <!-- Base Grid Shadow -->
+                  <ellipse
+                    cx="210"
+                    cy="245"
+                    fill="#1E3A8A"
+                    fill-opacity="0.2"
+                    filter="url(#glowFilter)"
+                    rx="130"
+                    ry="38"
+                  ></ellipse>
+                  <!-- Floating Main AI Helpdesk Hub Console -->
+                  <g transform="translate(110, 100)">
+                    <!-- Main Hub Panel -->
+                    <rect
+                      fill="url(#cardGrad1)"
+                      height="125"
+                      rx="14"
+                      stroke="url(#accentGlow)"
+                      stroke-width="1.5"
+                      width="200"
+                      x="0"
+                      y="0"
+                    ></rect>
+                    <!-- Top Accent Bar -->
+                    <rect fill="url(#accentGlow)" height="6" opacity="0.8" rx="3" width="198" x="1" y="1"></rect>
+                    <!-- Hub Header Elements -->
+                    <circle cx="22" cy="24" fill="#38BDF8" r="6"></circle>
+                    <circle cx="22" cy="24" opacity="0.4" r="10" stroke="#38BDF8" stroke-width="1"></circle>
+                    <rect fill="#93C5FD" height="8" opacity="0.75" rx="4" width="65" x="38" y="20"></rect>
+                    <rect
+                      fill="#22C55E"
+                      fill-opacity="0.2"
+                      height="12"
+                      rx="6"
+                      stroke="#22C55E"
+                      stroke-width="1"
+                      width="38"
+                      x="146"
+                      y="18"
+                    ></rect>
+                    <circle cx="154" cy="24" fill="#4ADE80" r="2.5"></circle>
+                    <!-- Interactive Activity Graph Lines in Hub -->
+                    <path
+                      d="M20 75 L55 58 L85 68 L120 46 L155 60 L180 42"
+                      fill="none"
+                      stroke="#38BDF8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.5"
+                    ></path>
+                    <path
+                      d="M20 75 L55 58 L85 68 L120 46 L155 60 L180 42 L180 95 L20 95 Z"
+                      fill="url(#accentGlow)"
+                      opacity="0.12"
+                    ></path>
+                    <circle cx="120" cy="46" fill="#FFFFFF" r="4" stroke="#38BDF8" stroke-width="2"></circle>
+                    <circle cx="180" cy="42" fill="#FFFFFF" r="3.5" stroke="#38BDF8" stroke-width="1.5"></circle>
+                    <!-- Footer Status Indicators -->
+                    <rect fill="#60A5FA" height="6" opacity="0.3" rx="3" width="70" x="20" y="104"></rect>
+                    <rect fill="#60A5FA" height="6" opacity="0.2" rx="3" width="40" x="100" y="104"></rect>
+                  </g>
+                  <!-- Floating Satellite 1: Priority Ticket Badge (Left) -->
+                  <g transform="translate(30, 140)">
+                    <rect
+                      fill="url(#cardGrad2)"
+                      height="64"
+                      rx="10"
+                      stroke="#60A5FA"
+                      stroke-width="1.2"
+                      width="105"
+                      x="0"
+                      y="0"
+                    ></rect>
+                    <path d="M12 18 L32 18" stroke="#38BDF8" stroke-linecap="round" stroke-width="3"></path>
+                    <path
+                      d="M12 28 L50 28"
+                      opacity="0.6"
+                      stroke="#94A3B8"
+                      stroke-linecap="round"
+                      stroke-width="2"
+                    ></path>
+                    <path
+                      d="M12 36 L40 36"
+                      opacity="0.4"
+                      stroke="#94A3B8"
+                      stroke-linecap="round"
+                      stroke-width="2"
+                    ></path>
+                    <!-- Status Chip -->
+                    <rect
+                      fill="#F59E0B"
+                      fill-opacity="0.2"
+                      height="14"
+                      rx="4"
+                      stroke="#F59E0B"
+                      stroke-width="1"
+                      width="28"
+                      x="65"
+                      y="14"
+                    ></rect>
+                    <circle cx="72" cy="21" fill="#FBBF24" r="2"></circle>
+                    <!-- Envelope Graphic -->
+                    <rect
+                      fill="#1E3A8A"
+                      fill-opacity="0.4"
+                      height="12"
+                      rx="2"
+                      stroke="#38BDF8"
+                      stroke-width="1"
+                      width="18"
+                      x="12"
+                      y="46"
+                    ></rect>
+                    <path d="M12 47 L21 53 L30 47" stroke="#38BDF8" stroke-width="1"></path>
+                  </g>
+                  <!-- Floating Satellite 2: Automated AI Resolution Badge (Right) -->
+                  <g transform="translate(285, 52)">
+                    <rect
+                      fill="url(#cardGrad2)"
+                      filter="url(#glowFilter)"
+                      height="68"
+                      rx="10"
+                      stroke="#38BDF8"
+                      stroke-width="1.2"
+                      width="115"
+                      x="0"
+                      y="0"
+                    ></rect>
+                    <rect
+                      fill="url(#cardGrad2)"
+                      height="68"
+                      rx="10"
+                      stroke="#38BDF8"
+                      stroke-width="1.2"
+                      width="115"
+                      x="0"
+                      y="0"
+                    ></rect>
+                    <circle
+                      cx="22"
+                      cy="22"
+                      fill="#0284C7"
+                      fill-opacity="0.3"
+                      r="10"
+                      stroke="#38BDF8"
+                      stroke-width="1.2"
+                    ></circle>
+                    <!-- Checkmark -->
+                    <path
+                      d="M18 22 L21 25 L27 19"
+                      stroke="#38BDF8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                    ></path>
+                    <rect fill="#E2E8F0" height="6" opacity="0.9" rx="3" width="55" x="38" y="16"></rect>
+                    <rect fill="#94A3B8" height="5" opacity="0.6" rx="2.5" width="40" x="38" y="26"></rect>
+                    <path
+                      d="M14 48 L95 48"
+                      opacity="0.5"
+                      stroke="#38BDF8"
+                      stroke-dasharray="3 2"
+                      stroke-width="1"
+                    ></path>
+                    <circle cx="95" cy="48" fill="#38BDF8" r="3"></circle>
+                  </g>
+                  <!-- Synapse / Glow Lines connecting nodes -->
+                  <path
+                    d="M135 155 L110 165"
+                    opacity="0.8"
+                    stroke="#38BDF8"
+                    stroke-dasharray="3 3"
+                    stroke-width="1.5"
+                  ></path>
+                  <circle cx="135" cy="155" fill="#38BDF8" r="3"></circle>
+                  <path
+                    d="M285 85 L260 100"
+                    opacity="0.8"
+                    stroke="#38BDF8"
+                    stroke-dasharray="3 3"
+                    stroke-width="1.5"
+                  ></path>
+                  <circle cx="260" cy="100" fill="#38BDF8" r="3"></circle>
+                  <!-- Floating Sparks & AI Data Particles -->
+                  <circle cx="80" cy="70" fill="#38BDF8" opacity="0.8" r="2.5"></circle>
+                  <circle cx="190" cy="55" fill="#93C5FD" opacity="0.6" r="2"></circle>
+                  <circle cx="350" cy="230" fill="#38BDF8" opacity="0.7" r="3"></circle>
+                  <circle cx="160" cy="260" fill="#60A5FA" opacity="0.5" r="2"></circle>
+                  <circle cx="290" cy="240" fill="#818CF8" opacity="0.75" r="2.5"></circle>
+                </svg>
+              </div>
+            </div>
+            <!-- CỘT BÊN PHẢI: Khung đăng nhập cơ bản, sạch đẹp -->
+            <div class="w-full md:w-[55%] bg-white p-8 md:p-12 lg:p-16 flex flex-col justify-between">
+              <div class="max-w-[360px] w-full mx-auto my-auto py-4">
+                <!-- Tiêu đề & Phụ đề -->
+                <div class="mb-7">
+                  <h1 class="text-2xl font-semibold text-[#0F2042] tracking-tight">Đăng nhập</h1>
+                  <p class="text-[14px] text-slate-500 mt-1.5 font-normal">Nhập thông tin tài khoản để tiếp tục</p>
+                </div>
+                <!-- Banner thông báo lỗi (ẩn mặc định, hiển thị khi sai thông tin) -->
+                <div
+                  id="error-banner"
+                  role="alert"
+                  class="hidden mb-4 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] text-red-800"
+                >
+                  <span class="material-symbols-outlined text-[18px] text-red-600 mt-px">error</span
+                  ><span>Sai Email / Mật khẩu hoặc tài khoản đã tắt hoạt động.</span>
+                </div>
+                <div
+                  id="logout-note"
+                  role="status"
+                  class="hidden mb-4 flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-[13px] text-emerald-800"
+                >
+                  <span class="material-symbols-outlined text-[18px] text-emerald-600 mt-px">check_circle</span
+                  ><span>Bạn đã đăng xuất khỏi hệ thống.</span>
+                </div>
+                <!-- Form Đăng nhập -->
+                <form class="flex flex-col gap-4.5" id="login-form" novalidate onsubmit="handleLogin(event)">
+                  <!-- Input 1: Email -->
+                  <div class="flex flex-col gap-1.5">
+                    <label class="text-[13px] font-medium text-[#0F2042]" for="email"> Email </label>
+                    <input
+                      class="w-full h-10 px-3.5 bg-white text-slate-900 placeholder:text-slate-400 text-[14px] rounded-lg border border-slate-300 focus:border-[#162B4D] focus:ring-1 focus:ring-[#162B4D] outline-none transition duration-150"
+                      id="email"
+                      name="email"
+                      placeholder="admin"
+                      type="text"
+                      autocomplete="username"
+                    />
+                  </div>
+                  <!-- Input 2: Mật khẩu -->
+                  <div class="flex flex-col gap-1.5 mt-1">
+                    <div class="flex items-center justify-between">
+                      <label class="text-[13px] font-medium text-[#0F2042]" for="password"> Mật khẩu </label>
+                    </div>
+                    <div class="relative flex items-center">
+                      <input
+                        class="w-full h-10 pl-3.5 pr-10 bg-white text-slate-900 placeholder:text-slate-400 text-[14px] rounded-lg border border-slate-300 focus:border-[#162B4D] focus:ring-1 focus:ring-[#162B4D] outline-none transition duration-150"
+                        id="password"
+                        name="password"
+                        placeholder="••••••••"
+                        type="password"
+                      />
+                      <button
+                        aria-label="Ẩn hiện mật khẩu"
+                        class="absolute right-2 p-1.5 text-slate-400 hover:text-slate-600 rounded flex items-center justify-center focus:outline-none"
+                        id="toggle-password"
+                        onclick="togglePasswordVisibility()"
+                        type="button"
+                      >
+                        <span class="material-symbols-outlined text-[19px]" id="password-icon">visibility</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Nút Primary CTA: Đăng nhập -->
+                  <button
+                    class="w-full h-10 mt-3 bg-[#162B4D] hover:bg-[#20406E] text-white text-[14px] font-medium rounded-lg shadow-sm hover:shadow transition-all duration-150 flex items-center justify-center cursor-pointer"
+                    id="submit-btn"
+                    type="submit"
+                  >
+                    Đăng nhập
+                  </button>
+                </form>
+              </div>
+              <p class="text-center text-[11px] text-slate-400 pt-6 leading-relaxed">
+                Bản demo, tài khoản: <span class="font-mono">admin</span> / mật khẩu <span class="font-mono">1234</span>
+              </p>
+            </div>
+          </div>
+        </main>
+      </section>
+      <section id="view-inbox" hidden class="relative bg-[#F8FAFC] font-sans text-slate-900 antialiased">
+        <div class="flex h-full w-full overflow-hidden">
+          <!-- SIDEBAR NAVY ĐẬM CHUẨN ĐỒNG BỘ -->
+          <aside
+            class="w-64 bg-[#132645] text-slate-200 flex flex-col justify-between shrink-0 border-r border-[#1C375F] z-30 shadow-xl"
+          >
+            <div class="flex flex-col flex-1 min-h-0">
+              <div class="px-5 py-5 border-b border-[#20406E] flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-9 h-9 rounded-lg bg-[#20406E] border border-blue-400/30 flex items-center justify-center text-white shadow-md"
+                  >
+                    <span class="material-symbols-outlined text-[20px] text-blue-300">support_agent</span>
+                  </div>
+                  <div>
+                    <span class="block font-bold text-white text-[17px] tracking-tight">Helpdesk AI</span>
+                    <span class="block text-[11px] text-slate-400 font-medium">Internal Support System</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex-1 overflow-y-auto px-3 py-4 space-y-5 custom-scrollbar">
+                <nav class="space-y-1.5">
+                  <a
+                    href="#"
+                    data-uc="UC_8"
+                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-200 hover:bg-[#1C375F] hover:text-white text-[14.5px] font-semibold transition-colors"
+                    ><span class="material-symbols-outlined text-[21px] text-slate-300">insights</span
+                    ><span class="">Dashboard</span></a
+                  ><a
+                    href="#"
+                    data-uc="UC_3"
+                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-200 hover:bg-[#1C375F] hover:text-white text-[14.5px] font-semibold transition-colors"
+                    ><span class="material-symbols-outlined text-[21px] text-slate-300">inbox</span
+                    ><span class="">Hộp thư</span></a
+                  >
+                </nav>
+                <div>
+                  <div class="px-3 pb-2 text-[12px] font-bold text-slate-300 uppercase tracking-wider">Cấu hình</div>
+                  <nav class="space-y-1">
+                    <a
+                      href="#"
+                      data-uc="UC_4"
+                      class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-slate-200 hover:bg-[#1C375F] hover:text-white text-[14px] font-semibold transition-colors"
+                      ><span class="material-symbols-outlined text-[21px] text-slate-300">alt_route</span
+                      ><span class="">Chia ticket</span></a
+                    ><a
+                      href="#"
+                      data-uc="UC_5"
+                      class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-slate-200 hover:bg-[#1C375F] hover:text-white text-[14px] font-semibold transition-colors"
+                      ><span class="material-symbols-outlined text-[21px] text-slate-300">mark_email_read</span
+                      ><span class="">Kết nối email</span></a
+                    ><a
+                      href="#"
+                      data-uc="9.2"
+                      class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-slate-200 hover:bg-[#1C375F] hover:text-white text-[14px] font-semibold transition-colors"
+                      ><span class="material-symbols-outlined text-[21px] text-slate-300">store</span
+                      ><span class="">Brand &amp; Platform</span></a
+                    ><a
+                      href="#"
+                      data-uc="9.4"
+                      class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-slate-200 hover:bg-[#1C375F] hover:text-white text-[14px] font-semibold transition-colors"
+                      ><span class="material-symbols-outlined text-[21px] text-slate-300">quickreply</span
+                      ><span class="">Câu trả lời mẫu</span></a
+                    ><a
+                      href="#"
+                      data-uc="9.3"
+                      class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-slate-200 hover:bg-[#1C375F] hover:text-white text-[14px] font-semibold transition-colors"
+                      ><span class="material-symbols-outlined text-[21px] text-slate-300">event_busy</span
+                      ><span class="">Lịch nghỉ</span></a
+                    ><a
+                      href="#"
+                      data-uc="UC_7"
+                      class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-slate-200 hover:bg-[#1C375F] hover:text-white text-[14px] font-semibold transition-colors"
+                      ><span class="material-symbols-outlined text-[21px] text-slate-300">groups</span
+                      ><span class="">Người dùng &amp; Teams</span></a
+                    ><a
+                      href="#"
+                      data-uc="9.1"
+                      class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-slate-200 hover:bg-[#1C375F] hover:text-white text-[14px] font-semibold transition-colors"
+                      ><span class="material-symbols-outlined text-[21px] text-slate-300">label</span
+                      ><span class="">Tag</span></a
+                    ><a
+                      href="#"
+                      data-uc="UC_6"
+                      class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-slate-200 hover:bg-[#1C375F] hover:text-white text-[14px] font-semibold transition-colors"
+                      ><span class="material-symbols-outlined text-[21px] text-slate-300">neurology</span
+                      ><span class="">Hoạt động AI</span></a
+                    >
+                  </nav>
+                </div>
+              </div>
+
+              <div class="p-3.5 bg-[#10203A] border-t border-[#20406E] flex flex-col gap-2">
+                <div class="flex items-center gap-3 px-2 py-1.5 rounded-lg bg-[#162B4D]/60 border border-slate-700/60">
+                  <div
+                    class="w-8 h-8 rounded-full bg-[#20406E] border border-blue-400/40 flex items-center justify-center text-white font-bold text-xs"
+                    id="side-av"
+                  >
+                    NA
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <span id="side-name" class="block text-xs font-semibold text-white truncate">Nguyễn Văn A</span>
+                    <span id="side-email" class="block text-[11px] text-slate-400 truncate font-mono"
+                      >nguyenvana@miramedia.vn</span
+                    >
+                  </div>
+                </div>
+                <a
+                  href="#"
+                  class="flex items-center justify-between px-2.5 py-2 rounded-lg text-red-400 hover:bg-red-950/40 text-xs font-medium"
+                  data-uc="UC_11"
+                >
+                  <span class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">logout</span>
+                    <span class="">Đăng xuất</span>
+                  </span></a
+                >
+              </div>
+            </div>
+          </aside>
+
+          <!-- MAIN WRAPPER UC_3 -->
+          <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-[#F8FAFC]">
+            <header
+              class="h-14 bg-white border-b border-slate-200 px-6 flex items-center justify-between shrink-0 shadow-xs z-20"
+            >
+              <div class="flex items-center gap-2 text-xs font-medium text-slate-600">
+                <span class="text-slate-400">Hệ thống</span>
+                <span class="material-symbols-outlined text-[14px] text-slate-400">chevron_right</span>
+                <span class="text-[#162B4D] font-semibold">Hộp thư</span>
+                <span class="material-symbols-outlined text-[14px] text-slate-400">chevron_right</span>
+                <span class="text-[#162B4D] font-semibold">Quản lý Ticket</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2">
+                  <div
+                    id="hdr-av"
+                    class="w-8 h-8 rounded-full bg-[#162B4D] text-white flex items-center justify-center text-xs font-bold"
+                  >
+                    NA
+                  </div>
+                  <span id="hdr-name" class="text-xs font-semibold text-slate-800">Nguyễn Văn A</span>
+                </div>
+              </div>
+            </header>
+
+            <main class="flex-1 overflow-hidden flex flex-col p-6 space-y-4">
+              <!-- HEADER ACTIONS -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+                <div>
+                  <div class="flex items-center gap-3">
+                    <h1 class="text-2xl font-bold text-[#162B4D] tracking-tight">Hộp thư</h1>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                  <!-- NÚT MỞ POPUP UC_3.1 -->
+                  <button
+                    id="btn-open-create-drawer"
+                    class="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors active:scale-95"
+                  >
+                    <span class="material-symbols-outlined text-[18px] text-white">add_circle</span>
+                    <span class="">Tạo ticket</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- TABS TRẠNG THÁI (UC_3) -->
+              <div
+                class="bg-slate-100 border border-slate-300 p-1 rounded-xl flex items-center justify-between gap-2 overflow-x-auto shrink-0"
+              >
+                <div class="flex items-center gap-1.5 w-full min-w-max" id="status-tabs-container">
+                  <button
+                    class="status-tab active flex-1 justify-center flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#D6E4F5] text-[#162B4D] text-xs font-bold shadow-xs transition-colors"
+                    data-status="all"
+                  >
+                    <span class="">Tất cả</span
+                    ><span
+                      class="px-2 py-0.5 rounded-full !bg-white !text-[#162B4D] text-[11px] font-mono font-bold"
+                      id="count-tab-all"
+                      >20</span
+                    ></button
+                  ><button
+                    class="status-tab flex-1 justify-center flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-slate-700 hover:bg-white text-xs font-medium transition-colors"
+                    data-status="new"
+                  >
+                    <span class="">Mới</span
+                    ><span
+                      class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-mono font-bold"
+                      id="count-tab-new"
+                      >3</span
+                    ></button
+                  ><button
+                    class="status-tab flex-1 justify-center flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-slate-700 hover:bg-white text-xs font-medium transition-colors"
+                    data-status="pending-cs"
+                  >
+                    <span class="">Chờ CS</span
+                    ><span
+                      class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-mono font-bold"
+                      id="count-tab-pending-cs"
+                      >4</span
+                    ></button
+                  ><button
+                    class="status-tab flex-1 justify-center flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-slate-700 hover:bg-white text-xs font-medium transition-colors"
+                    data-status="processing"
+                  >
+                    <span class="">Đang xử lý</span
+                    ><span
+                      class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-mono font-bold"
+                      id="count-tab-processing"
+                      >4</span
+                    ></button
+                  ><button
+                    class="status-tab flex-1 justify-center flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-slate-700 hover:bg-white text-xs font-medium transition-colors"
+                    data-status="customer-replied"
+                  >
+                    <span class="">Khách trả lời</span
+                    ><span
+                      class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[11px] font-mono font-bold"
+                      id="count-tab-customer-replied"
+                      >3</span
+                    ></button
+                  ><button
+                    class="status-tab flex-1 justify-center flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-slate-700 hover:bg-white text-xs font-medium transition-colors"
+                    data-status="waiting-customer"
+                  >
+                    <span class="">Chờ khách</span
+                    ><span
+                      class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-mono font-semibold"
+                      id="count-tab-waiting-customer"
+                      >3</span
+                    ></button
+                  ><button
+                    class="status-tab flex-1 justify-center flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-slate-700 hover:bg-white text-xs font-medium transition-colors"
+                    data-status="closed"
+                  >
+                    <span class="">Đã đóng</span
+                    ><span
+                      class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[11px] font-mono font-semibold"
+                      id="count-tab-closed"
+                      >3</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <!-- BỘ LỌC ĐA TIÊU CHÍ (UC_3) -->
+              <div
+                class="bg-white border border-slate-200 p-3 rounded-xl shadow-xs shrink-0 flex flex-col gap-2.5"
+                id="multi-filter-toolbar"
+              >
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
+                  <div class="md:col-span-3 relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-3 text-slate-400 text-[18px]">search</span>
+                    <input
+                      id="table-search"
+                      type="text"
+                      placeholder="Tìm mã, nội dung, email..."
+                      class="w-full h-9 pl-9 pr-8 rounded-lg border border-slate-300 bg-slate-50/50 text-slate-900 text-xs focus:ring-1 focus:ring-[#162B4D] focus:border-[#162B4D] transition-all"
+                    />
+                    <button
+                      id="btn-clear-search"
+                      type="button"
+                      class="absolute right-2.5 text-slate-400 hover:text-slate-600 hidden text-xs"
+                    >
+                      <span class="material-symbols-outlined text-[16px]">cancel</span>
+                    </button>
+                  </div>
+                  <div class="md:col-span-9 flex flex-wrap sm:grid sm:grid-cols-6 gap-2">
+                    <!-- Dropdown 1: Brand -->
+                    <div class="relative flex-1 filter-dropdown-group" data-filter-type="brand">
+                      <button
+                        type="button"
+                        class="filter-btn w-full h-10 px-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-[11.5px] font-semibold flex items-center justify-between gap-1 transition-all shadow-xs focus:ring-2 focus:ring-[#162B4D]/20"
+                      >
+                        <span class="flex flex-col items-start leading-[1.15] min-w-0 text-left flex-1"
+                          ><span class="filter-btn-name text-[9.5px] font-medium text-slate-500 uppercase tracking-wide"
+                            >Brand</span
+                          ><span class="truncate max-w-full filter-btn-label">Tất cả</span></span
+                        >
+                        <span
+                          class="material-symbols-outlined text-[16px] text-slate-500 shrink-0 transition-transform dropdown-arrow"
+                          >arrow_drop_down</span
+                        >
+                      </button>
+                      <div
+                        class="filter-menu absolute left-0 top-full mt-1.5 w-44 bg-white border border-slate-200 rounded-lg shadow-xl py-1.5 z-30 hidden"
+                      >
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 py-1">
+                          Thương hiệu
+                        </div>
+                        <button
+                          type="button"
+                          class="filter-option active w-full px-3 py-1.5 text-left text-xs font-semibold text-[#162B4D] hover:bg-blue-50 flex items-center justify-between"
+                          data-value="Tất cả"
+                        >
+                          <span class="">Tất cả</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon">check</span>
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Nike Store VN"
+                        >
+                          <span class="">Nike Store VN</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Coolmate"
+                        >
+                          <span class="">Coolmate</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Uniqlo VN"
+                        >
+                          <span class="">Uniqlo VN</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Adidas Hub"
+                        >
+                          <span class="">Adidas Hub</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Zara Official"
+                        >
+                          <span class="">Zara Official</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Etsy Global"
+                        >
+                          <span class="">Etsy Global</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Dropdown 2: Platform -->
+                    <div class="relative flex-1 filter-dropdown-group" data-filter-type="platform">
+                      <button
+                        type="button"
+                        class="filter-btn w-full h-10 px-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-[11.5px] font-semibold flex items-center justify-between gap-1 transition-all shadow-xs focus:ring-2 focus:ring-[#162B4D]/20"
+                      >
+                        <span class="flex flex-col items-start leading-[1.15] min-w-0 text-left flex-1"
+                          ><span class="filter-btn-name text-[9.5px] font-medium text-slate-500 uppercase tracking-wide"
+                            >Platform</span
+                          ><span class="truncate max-w-full filter-btn-label">Tất cả</span></span
+                        >
+                        <span
+                          class="material-symbols-outlined text-[16px] text-slate-500 shrink-0 transition-transform dropdown-arrow"
+                          >arrow_drop_down</span
+                        >
+                      </button>
+                      <div
+                        class="filter-menu absolute left-0 top-full mt-1.5 w-44 bg-white border border-slate-200 rounded-lg shadow-xl py-1.5 z-30 hidden"
+                      >
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 py-1">
+                          Kênh tiếp nhận
+                        </div>
+                        <button
+                          type="button"
+                          class="filter-option active w-full px-3 py-1.5 text-left text-xs font-semibold text-[#162B4D] hover:bg-blue-50 flex items-center justify-between"
+                          data-value="Tất cả"
+                        >
+                          <span class="">Tất cả</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon">check</span>
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Shopify"
+                        >
+                          <span class="">Shopify</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Facebook"
+                        >
+                          <span class="">Facebook</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Web Portal"
+                        >
+                          <span class="">Web Portal</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Email"
+                        >
+                          <span class="">Email</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Shopee"
+                        >
+                          <span class="">Shopee Chat</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Zalo"
+                        >
+                          <span class="">Zalo OA</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Dropdown 3: Loại thư -->
+                    <div class="relative flex-1 filter-dropdown-group" data-filter-type="type">
+                      <button
+                        type="button"
+                        class="filter-btn w-full h-10 px-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-[11.5px] font-semibold flex items-center justify-between gap-1 transition-all shadow-xs focus:ring-2 focus:ring-[#162B4D]/20"
+                      >
+                        <span class="flex flex-col items-start leading-[1.15] min-w-0 text-left flex-1"
+                          ><span class="filter-btn-name text-[9.5px] font-medium text-slate-500 uppercase tracking-wide"
+                            >Loại</span
+                          ><span class="truncate max-w-full filter-btn-label">Tất cả</span></span
+                        >
+                        <span
+                          class="material-symbols-outlined text-[16px] text-slate-500 shrink-0 transition-transform dropdown-arrow"
+                          >arrow_drop_down</span
+                        >
+                      </button>
+                      <div
+                        class="filter-menu absolute left-0 top-full mt-1.5 w-44 bg-white border border-slate-200 rounded-lg shadow-xl py-1.5 z-30 hidden"
+                      >
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 py-1">
+                          Loại thư hỗ trợ
+                        </div>
+                        <button
+                          type="button"
+                          class="filter-option active w-full px-3 py-1.5 text-left text-xs font-semibold text-[#162B4D] hover:bg-blue-50 flex items-center justify-between"
+                          data-value="Tất cả"
+                        >
+                          <span class="">Tất cả</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon">check</span>
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Đổi trả"
+                        >
+                          <span class="">Đổi trả hàng</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Khiếu nại"
+                        >
+                          <span class="">Khiếu nại</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Bảo hành"
+                        >
+                          <span class="">Bảo hành</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Hoàn tiền"
+                        >
+                          <span class="">Hoàn tiền</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Tư vấn"
+                        >
+                          <span class="">Tư vấn size</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Dropdown 4: Nhóm SP -->
+                    <div class="relative flex-1 filter-dropdown-group" data-filter-type="category">
+                      <button
+                        type="button"
+                        class="filter-btn w-full h-10 px-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-[11.5px] font-semibold flex items-center justify-between gap-1 transition-all shadow-xs focus:ring-2 focus:ring-[#162B4D]/20"
+                      >
+                        <span class="flex flex-col items-start leading-[1.15] min-w-0 text-left flex-1"
+                          ><span class="filter-btn-name text-[9.5px] font-medium text-slate-500 uppercase tracking-wide"
+                            >Nhóm SP</span
+                          ><span class="truncate max-w-full filter-btn-label">Tất cả</span></span
+                        >
+                        <span
+                          class="material-symbols-outlined text-[16px] text-slate-500 shrink-0 transition-transform dropdown-arrow"
+                          >arrow_drop_down</span
+                        >
+                      </button>
+                      <div
+                        class="filter-menu absolute left-0 top-full mt-1.5 w-44 bg-white border border-slate-200 rounded-lg shadow-xl py-1.5 z-30 hidden"
+                      >
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 py-1">
+                          Nhóm sản phẩm
+                        </div>
+                        <button
+                          type="button"
+                          class="filter-option active w-full px-3 py-1.5 text-left text-xs font-semibold text-[#162B4D] hover:bg-blue-50 flex items-center justify-between"
+                          data-value="Tất cả"
+                        >
+                          <span class="">Tất cả</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon">check</span>
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Áo khoác"
+                        >
+                          <span class="">Áo khoác</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Áo thun"
+                        >
+                          <span class="">Áo thun/Sơ mi</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Giày"
+                        >
+                          <span class="">Giày dép</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Phụ kiện"
+                        >
+                          <span class="">Phụ kiện</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Dropdown 5: Phụ trách -->
+                    <div class="relative flex-1 filter-dropdown-group" data-filter-type="assignee">
+                      <button
+                        type="button"
+                        class="filter-btn w-full h-10 px-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-[11.5px] font-semibold flex items-center justify-between gap-1 transition-all shadow-xs focus:ring-2 focus:ring-[#162B4D]/20"
+                      >
+                        <span class="flex flex-col items-start leading-[1.15] min-w-0 text-left flex-1"
+                          ><span class="filter-btn-name text-[9.5px] font-medium text-slate-500 uppercase tracking-wide"
+                            >Phụ trách</span
+                          ><span class="truncate max-w-full filter-btn-label">Tất cả</span></span
+                        >
+                        <span
+                          class="material-symbols-outlined text-[16px] text-slate-500 shrink-0 transition-transform dropdown-arrow"
+                          >arrow_drop_down</span
+                        >
+                      </button>
+                      <div
+                        class="filter-menu absolute left-0 top-full mt-1.5 w-44 bg-white border border-slate-200 rounded-lg shadow-xl py-1.5 z-30 hidden"
+                      >
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 py-1">
+                          Người phụ trách
+                        </div>
+                        <button
+                          type="button"
+                          class="filter-option active w-full px-3 py-1.5 text-left text-xs font-semibold text-[#162B4D] hover:bg-blue-50 flex items-center justify-between"
+                          data-value="Tất cả"
+                        >
+                          <span class="">Tất cả</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon">check</span>
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Nguyễn Văn A"
+                        >
+                          <span class="">Nguyễn Văn A</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Trần Thị B"
+                        >
+                          <span class="">Trần Thị B</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="AI Auto Bot"
+                        >
+                          <span class="">AI Auto Bot</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Chưa gán"
+                        >
+                          <span class="">Chưa gán</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Dropdown 6: Tag -->
+                    <div class="relative flex-1 filter-dropdown-group" data-filter-type="tag">
+                      <button
+                        type="button"
+                        class="filter-btn w-full h-10 px-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-[11.5px] font-semibold flex items-center justify-between gap-1 transition-all shadow-xs focus:ring-2 focus:ring-[#162B4D]/20"
+                      >
+                        <span class="flex flex-col items-start leading-[1.15] min-w-0 text-left flex-1"
+                          ><span class="filter-btn-name text-[9.5px] font-medium text-slate-500 uppercase tracking-wide"
+                            >Tag</span
+                          ><span class="truncate max-w-full filter-btn-label">Tất cả</span></span
+                        >
+                        <span
+                          class="material-symbols-outlined text-[16px] text-slate-500 shrink-0 transition-transform dropdown-arrow"
+                          >arrow_drop_down</span
+                        >
+                      </button>
+                      <div
+                        class="filter-menu absolute right-0 sm:left-0 top-full mt-1.5 w-44 bg-white border border-slate-200 rounded-lg shadow-xl py-1.5 z-30 hidden"
+                      >
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 py-1">
+                          Nhãn phân loại
+                        </div>
+                        <button
+                          type="button"
+                          class="filter-option active w-full px-3 py-1.5 text-left text-xs font-semibold text-[#162B4D] hover:bg-blue-50 flex items-center justify-between"
+                          data-value="Tất cả"
+                        >
+                          <span class="">Tất cả</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon">check</span>
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Đổi trả"
+                        >
+                          <span class="">Đổi trả</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Khẩn cấp"
+                        >
+                          <span class="">Khẩn cấp</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="Thanh toán"
+                        >
+                          <span class="">Momo / Thanh toán</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="filter-option w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+                          data-value="VIP"
+                        >
+                          <span class="">Khách VIP</span>
+                          <span class="material-symbols-outlined text-[15px] text-[#162B4D] check-icon hidden"
+                            >check</span
+                          >
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- MAIN LIST TICKET BẢNG CUỘN 2 CHIỀU -->
+              <div
+                class="flex-1 min-h-0 bg-white border border-slate-300 rounded-xl shadow-xs flex flex-col overflow-hidden"
+              >
+                <div class="flex-1 overflow-x-auto overflow-y-auto custom-scrollbar relative">
+                  <table class="w-full text-left border-collapse min-w-[1500px]">
+                    <thead
+                      class="sticky top-0 z-10 bg-[#162B4D] text-slate-200 text-[11px] uppercase tracking-wider font-semibold border-b border-[#10203A]"
+                    >
+                      <tr>
+                        <th class="py-3 px-3 w-12 text-center bg-[#162B4D]">
+                          <input type="checkbox" class="w-4 h-4 rounded border-slate-400 accent-[#162B4D]" />
+                        </th>
+                        <th class="py-3 px-3 w-28 bg-[#162B4D]">Mã Ticket</th>
+                        <th class="py-3 px-4 min-w-[340px] bg-[#162B4D]">Tiêu đề &amp; Tóm tắt AI</th>
+                        <th class="py-3 px-4 w-52 bg-[#162B4D]">Khách hàng</th>
+                        <th class="py-3 px-3 w-32 bg-[#162B4D]">Brand</th>
+                        <th class="py-3 px-3 w-28 bg-[#162B4D]">Platform</th>
+                        <th class="py-3 px-3 w-28 bg-[#162B4D]">Loại thư</th>
+                        <th class="py-3 px-3 w-36 bg-[#162B4D]">Nhóm sản phẩm</th>
+                        <th class="py-3 px-3 w-40 bg-[#162B4D]">Tag</th>
+                        <th class="py-3 px-3 w-40 bg-[#162B4D]">Người phụ trách</th>
+                        <th class="py-3 px-3 w-28 text-center bg-[#162B4D]">Trạng thái</th>
+                        <th class="py-3 px-3 w-28 text-right bg-[#162B4D]">Thời gian</th>
+                        <th
+                          class="py-3 px-3 w-28 text-center sticky right-0 bg-[#162B4D] shadow-[-4px_0_6px_rgba(0,0,0,0.15)]"
+                        >
+                          Thao tác
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody id="ticket-list" class="divide-y divide-slate-200 text-xs">
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group bg-blue-50/30"
+                        data-status="new"
+                        data-brand="Coolmate"
+                        data-platform="Facebook"
+                        data-type="Khiếu nại"
+                        data-category="Áo thun"
+                        data-assignee="Chưa gán"
+                        data-tag="Thanh toán"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8945</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-bold text-slate-900 text-[13px]"
+                              >Khách báo trừ tiền 2 lần qua cổng ví Momo khi đặt áo Hoodie</span
+                            ><span class="text-red-700 text-[11px] font-semibold"
+                              >MOMO_TXN_7741 bị trùng lặp giao dịch. Cần đối soát tài chính.</span
+                            >
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-bold text-slate-900">Phan Bảo Trâm</span
+                            ><span class="text-slate-500 font-mono text-[11px]">baotram.phan@techcom.com.vn</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Coolmate</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Facebook</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-800"
+                            >Khiếu nại</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Áo thun</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded bg-red-100 text-red-800 font-bold text-[10.5px]"
+                            >Thanh toán</span
+                          >
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="text-rose-700 font-semibold text-[11.5px]">Chưa gán</span>
+                        </td>
+                        <td class="py-3 px-3 text-center">
+                          <span
+                            class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 font-bold text-[11px] animate-pulse"
+                            >Mới</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-red-700 font-bold text-[11px]">1 phút trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11.5px]"
+                          >
+                            Nhận
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group bg-blue-50/30"
+                        data-status="new"
+                        data-brand="Zara Official"
+                        data-platform="Web Portal"
+                        data-type="Tư vấn"
+                        data-category="Áo khoác"
+                        data-assignee="Chưa gán"
+                        data-tag="VIP"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8944</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-bold text-slate-900 text-[13px]"
+                              >Tư vấn thông số size áo măng tô dạ dáng dài thu đông</span
+                            ><span class="text-blue-700 text-[11px] font-semibold"
+                              >Khách hàng hỏi size cho chiều cao 1m75 nặng 68kg.</span
+                            >
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-bold text-slate-900">Nguyễn Thị Mai</span
+                            ><span class="text-slate-500 font-mono text-[11px]">mai.nguyen@vietcombank.com.vn</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Zara Official</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Web Portal</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-800"
+                            >Tư vấn</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Áo khoác</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-900 font-bold text-[10.5px]"
+                            >VIP</span
+                          >
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="text-rose-700 font-semibold text-[11.5px]">Chưa gán</span>
+                        </td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 font-bold text-[11px]"
+                            >Mới</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-red-700 font-bold text-[11px]">3 phút trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11.5px]"
+                          >
+                            Nhận
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="pending-cs"
+                        data-brand="Nike Store VN"
+                        data-platform="Shopify"
+                        data-type="Đổi trả"
+                        data-category="Áo khoác"
+                        data-assignee="Nguyễn Văn A"
+                        data-tag="Đổi trả"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8942</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 group-hover:text-blue-900 text-[13px]"
+                              >Yêu cầu đổi size áo khoác Air Max Windrunner do chật ngực</span
+                            >
+                            <div class="flex items-center gap-1.5 text-slate-600 text-[11px]">
+                              <span class="material-symbols-outlined text-[14px] text-amber-700">neurology</span
+                              ><span class=""
+                                >AI tóm tắt: Đơn #NK-9102 đã nhận 2 ngày trước, khách muốn nâng từ L lên XL.</span
+                              >
+                            </div>
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Vũ Hoàng Nam</span
+                            ><span class="text-slate-500 font-mono text-[11px]">nam.vuhoang@gmail.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Nike Store VN</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Shopify</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-800"
+                            >Đổi trả</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Áo khoác</span></td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 font-semibold text-[10.5px]"
+                            >Đổi trả</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">Nguyễn Văn A</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-[11px]"
+                            >Chờ CS</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">8 phút trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-300 font-semibold text-[11.5px]"
+                          >
+                            Xử lý
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="pending-cs"
+                        data-brand="Etsy Global"
+                        data-platform="Email"
+                        data-type="Đổi trả"
+                        data-category="Phụ kiện"
+                        data-assignee="Lê Minh C"
+                        data-tag="Khẩn cấp"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8941</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >[Etsy Global] Hỗ trợ đổi size sản phẩm ví da đơn hàng #NK-9102</span
+                            >
+                            <div class="flex items-center gap-1.5 text-slate-600 text-[11px]">
+                              <span class="material-symbols-outlined text-[14px] text-blue-700">outgoing_mail</span
+                              ><span class=""
+                                >Email đầu tiên đã đưa vào Outbound Queue qua global-support@etsy.com</span
+                              >
+                            </div>
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Vũ Hoàng Nam</span
+                            ><span class="text-slate-500 font-mono text-[11px]">nam.vuhoang@gmail.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Etsy Global</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Email</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-800"
+                            >Đổi trả</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Phụ kiện</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded bg-red-100 text-red-800 font-bold text-[10.5px]"
+                            >Khẩn cấp</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">Lê Minh C</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-[11px]"
+                            >Chờ CS</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">15 phút trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-300 font-semibold text-[11.5px]"
+                          >
+                            Xử lý
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group bg-blue-50/30"
+                        data-status="new"
+                        data-brand="Zara Official"
+                        data-platform="Shopee"
+                        data-type="Khiếu nại"
+                        data-category="Phụ kiện"
+                        data-assignee="Chưa gán"
+                        data-tag="Khẩn cấp"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8940</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-bold text-slate-900 text-[13px]"
+                              >Túi tote nhận được thiếu khóa kéo và dây đeo, yêu cầu gửi bù gấp</span
+                            ><span class="text-red-700 text-[11px] font-semibold"
+                              >Đơn #ZR-3318 giao thiếu 2 phụ kiện. Khách dọa đánh giá 1 sao trên Shopee.</span
+                            >
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Lê Thu Hà</span
+                            ><span class="text-slate-500 font-mono text-[11px]">thuha.le@gmail.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Zara Official</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Shopee</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-800"
+                            >Khiếu nại</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Phụ kiện</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded text-[10.5px] bg-red-100 text-red-800 font-bold"
+                            >Khẩn cấp</span
+                          >
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="text-rose-700 font-semibold text-[11.5px]">Chưa gán</span>
+                        </td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 font-bold text-[11px]"
+                            >Mới</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-red-700 font-bold text-[11px]">20 phút trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11.5px]"
+                          >
+                            Nhận
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="pending-cs"
+                        data-brand="Uniqlo VN"
+                        data-platform="Zalo"
+                        data-type="Tư vấn"
+                        data-category="Áo khoác"
+                        data-assignee="Trần Thị B"
+                        data-tag="VIP"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8939</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Tư vấn chọn size áo khoác lông vũ siêu nhẹ cho người dáng nhỏ</span
+                            >
+                            <div class="flex items-center gap-1.5 text-slate-600 text-[11px]">
+                              <span class="material-symbols-outlined text-[14px] text-amber-700">neurology</span
+                              ><span class=""
+                                >AI tóm tắt: Khách cao 1m58, nặng 46kg, phân vân giữa size S và M. Đã gửi bảng
+                                size.</span
+                              >
+                            </div>
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Ngô Bảo Châu</span
+                            ><span class="text-slate-500 font-mono text-[11px]">bao.chau.ngo@gmail.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Uniqlo VN</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Zalo</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-800"
+                            >Tư vấn</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Áo khoác</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded text-[10.5px] bg-blue-100 text-blue-900 font-bold"
+                            >VIP</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">Trần Thị B</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-[11px]"
+                            >Chờ CS</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">28 phút trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-300 font-semibold text-[11.5px]"
+                          >
+                            Xử lý
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="processing"
+                        data-brand="Uniqlo VN"
+                        data-platform="Web Portal"
+                        data-type="Bảo hành"
+                        data-category="Áo thun"
+                        data-assignee="Trần Thị B"
+                        data-tag="Đổi trả"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8938</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Khiếu nại sản phẩm bị rách chỉ ở phần tay áo khi unbox kiện</span
+                            ><span class="text-slate-600 text-[11px]"
+                              >Khách đính kèm 3 ảnh unbox &amp; video. Đã chuyển kho đối soát.</span
+                            >
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Lê Hoàng Quân</span
+                            ><span class="text-slate-500 font-mono text-[11px]">quanle.design@gmail.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Uniqlo VN</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Web Portal</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-900"
+                            >Bảo hành</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Áo thun</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 text-[10.5px]">Đổi trả</span>
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">Trần Thị B</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[11px]"
+                            >Đang xử lý</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">1 giờ trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-300 font-semibold text-[11.5px]"
+                          >
+                            Xử lý
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="processing"
+                        data-brand="Nike Store VN"
+                        data-platform="Shopee"
+                        data-type="Hoàn tiền"
+                        data-category="Giày"
+                        data-assignee="Nguyễn Văn A"
+                        data-tag="Thanh toán"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8937</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Yêu cầu hoàn tiền đơn giày Pegasus 40 do kho giao nhầm size</span
+                            ><span class="text-slate-600 text-[11px]"
+                              >Đã xác nhận lỗi từ kho. Chờ kế toán duyệt hoàn 2.890.000đ.</span
+                            >
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Đinh Công Minh</span
+                            ><span class="text-slate-500 font-mono text-[11px]">minh.dinh@outlook.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Nike Store VN</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Shopee</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-900"
+                            >Hoàn tiền</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Giày</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded text-[10.5px] bg-blue-100 text-blue-900 font-bold"
+                            >Thanh toán</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">Nguyễn Văn A</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[11px]"
+                            >Đang xử lý</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">1 giờ trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-300 font-semibold text-[11.5px]"
+                          >
+                            Xử lý
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="processing"
+                        data-brand="Adidas Hub"
+                        data-platform="Zalo"
+                        data-type="Bảo hành"
+                        data-category="Giày"
+                        data-assignee="Phạm Thu D"
+                        data-tag="Khẩn cấp"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8936</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Đế giày Ultraboost bong tróc sau 3 tuần sử dụng</span
+                            >
+                            <div class="flex items-center gap-1.5 text-slate-600 text-[11px]">
+                              <span class="material-symbols-outlined text-[14px] text-amber-700">neurology</span
+                              ><span class=""
+                                >AI tóm tắt: Còn trong hạn bảo hành 12 tháng. Khách đã gửi 4 ảnh lỗi đế giày.</span
+                              >
+                            </div>
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Phạm Thanh Tùng</span
+                            ><span class="text-slate-500 font-mono text-[11px]">tung.pham88@gmail.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Adidas Hub</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Zalo</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-900"
+                            >Bảo hành</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Giày</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded text-[10.5px] bg-red-100 text-red-800 font-bold"
+                            >Khẩn cấp</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">Phạm Thu D</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[11px]"
+                            >Đang xử lý</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">1 giờ trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-300 font-semibold text-[11.5px]"
+                          >
+                            Xử lý
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="customer-replied"
+                        data-brand="Adidas Hub"
+                        data-platform="Email"
+                        data-type="Hoàn tiền"
+                        data-category="Giày"
+                        data-assignee="Hoàng Quốc E"
+                        data-tag="Thanh toán"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8935</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Gửi bổ sung số tài khoản nhận tiền hoàn lại đơn #AD-4412</span
+                            ><span class="text-slate-600 text-[11px]"
+                              >Khách gửi STK Techcombank 1903... Chờ kế toán xác nhận.</span
+                            >
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Đỗ Quốc Hùng</span
+                            ><span class="text-slate-500 font-mono text-[11px]">quochung.do@vnpay.vn</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Adidas Hub</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Email</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-900"
+                            >Hoàn tiền</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Giày</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-900 font-bold text-[10.5px]"
+                            >Thanh toán</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">Hoàng Quốc E</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 font-bold text-[11px]"
+                            >Khách trả lời</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">2 giờ trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-300 font-semibold text-[11.5px]"
+                          >
+                            Xử lý
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="pending-cs"
+                        data-brand="Coolmate"
+                        data-platform="Shopee"
+                        data-type="Đổi trả"
+                        data-category="Áo thun"
+                        data-assignee="Nguyễn Văn A"
+                        data-tag="Đổi trả"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8934</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Đổi áo thun Compact Cotton từ size M sang L do mặc chật vai</span
+                            >
+                            <div class="flex items-center gap-1.5 text-slate-600 text-[11px]">
+                              <span class="material-symbols-outlined text-[14px] text-blue-700">outgoing_mail</span
+                              ><span class=""
+                                >Email xác nhận đổi hàng đã đưa vào Outbound Queue qua cskh@coolmate.vn</span
+                              >
+                            </div>
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Bùi Khánh Linh</span
+                            ><span class="text-slate-500 font-mono text-[11px]">linh.bui@gmail.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Coolmate</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Shopee</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-800"
+                            >Đổi trả</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Áo thun</span></td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-1.5 py-0.5 rounded text-[10.5px] bg-amber-50 text-amber-900 border border-amber-200 font-semibold"
+                            >Đổi trả</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">Nguyễn Văn A</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-[11px]"
+                            >Chờ CS</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">3 giờ trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-300 font-semibold text-[11.5px]"
+                          >
+                            Xử lý
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="customer-replied"
+                        data-brand="Uniqlo VN"
+                        data-platform="Email"
+                        data-type="Khiếu nại"
+                        data-category="Áo thun"
+                        data-assignee="Trần Thị B"
+                        data-tag="Khẩn cấp"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8933</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Phản hồi: áo thun AIRism bị phai màu sau lần giặt đầu tiên</span
+                            ><span class="text-slate-600 text-[11px]"
+                              >Khách gửi thêm video giặt và yêu cầu gặp quản lý.</span
+                            >
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Võ Minh Khôi</span
+                            ><span class="text-slate-500 font-mono text-[11px]">khoi.vo@yahoo.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Uniqlo VN</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Email</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-800"
+                            >Khiếu nại</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Áo thun</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded text-[10.5px] bg-red-100 text-red-800 font-bold"
+                            >Khẩn cấp</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">Trần Thị B</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 font-bold text-[11px]"
+                            >Khách trả lời</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">3 giờ trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-300 font-semibold text-[11.5px]"
+                          >
+                            Xử lý
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="processing"
+                        data-brand="Zara Official"
+                        data-platform="Facebook"
+                        data-type="Hoàn tiền"
+                        data-category="Áo khoác"
+                        data-assignee="Lê Minh C"
+                        data-tag="Thanh toán"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8932</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Hoàn tiền áo blazer do trừ tiền hai lần qua thẻ Visa</span
+                            >
+                            <div class="flex items-center gap-1.5 text-slate-600 text-[11px]">
+                              <span class="material-symbols-outlined text-[14px] text-amber-700">neurology</span
+                              ><span class=""
+                                >AI tóm tắt: Giao dịch VISA_5521 bị trùng lặp, đã gửi đối soát với cổng thanh
+                                toán.</span
+                              >
+                            </div>
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Trương Mỹ Duyên</span
+                            ><span class="text-slate-500 font-mono text-[11px]">duyen.truong@gmail.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Zara Official</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Facebook</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-900"
+                            >Hoàn tiền</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Áo khoác</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded text-[10.5px] bg-blue-100 text-blue-900 font-bold"
+                            >Thanh toán</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">Lê Minh C</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[11px]"
+                            >Đang xử lý</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">4 giờ trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-300 font-semibold text-[11.5px]"
+                          >
+                            Xử lý
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="waiting-customer"
+                        data-brand="Etsy Global"
+                        data-platform="Zalo"
+                        data-type="Tư vấn"
+                        data-category="Phụ kiện"
+                        data-assignee="AI Auto Bot"
+                        data-tag="VIP"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8931</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Tư vấn khắc tên theo yêu cầu trên ví da handmade</span
+                            ><span class="text-slate-600 text-[11px]"
+                              >AI đã gửi mẫu font khắc, chờ khách chọn và xác nhận nội dung.</span
+                            >
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Hồ Anh Thư</span
+                            ><span class="text-slate-500 font-mono text-[11px]">anhthu.ho@gmail.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Etsy Global</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Zalo</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-800"
+                            >Tư vấn</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Phụ kiện</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded text-[10.5px] bg-blue-100 text-blue-900 font-bold"
+                            >VIP</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">AI Auto Bot</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold text-[11px]"
+                            >Chờ khách</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">4 giờ trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-300 font-semibold text-[11.5px]"
+                          >
+                            Xử lý
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="waiting-customer"
+                        data-brand="Coolmate"
+                        data-platform="Facebook"
+                        data-type="Tư vấn"
+                        data-category="Áo thun"
+                        data-assignee="Trần Thị B"
+                        data-tag="VIP"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8930</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Đã gửi bảng size áo thun Compact Cotton và chờ khách chọn</span
+                            ><span class="text-slate-600 text-[11px]"
+                              >Đã phản hồi link chọn size, khách hẹn tối check lại với người thân.</span
+                            >
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Hoàng Gia Huy</span
+                            ><span class="text-slate-500 font-mono text-[11px]">giahuy.hoang@gmail.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Coolmate</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Facebook</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-800"
+                            >Tư vấn</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Áo thun</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-900 font-bold text-[10.5px]"
+                            >VIP</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">Trần Thị B</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold text-[11px]"
+                            >Chờ khách</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">5 giờ trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-300 font-semibold text-[11.5px]"
+                          >
+                            Xử lý
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="customer-replied"
+                        data-brand="Adidas Hub"
+                        data-platform="Shopee"
+                        data-type="Đổi trả"
+                        data-category="Giày"
+                        data-assignee="Phạm Thu D"
+                        data-tag="Đổi trả"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8929</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Đổi giày Stan Smith size 41 sang 42 theo hướng dẫn</span
+                            ><span class="text-slate-600 text-[11px]"
+                              >Khách xác nhận đã đóng gói, hẹn shipper lấy hàng 9h sáng mai.</span
+                            >
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Lý Quốc Bảo</span
+                            ><span class="text-slate-500 font-mono text-[11px]">bao.ly@gmail.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Adidas Hub</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Shopee</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-800"
+                            >Đổi trả</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Giày</span></td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-1.5 py-0.5 rounded text-[10.5px] bg-amber-50 text-amber-900 border border-amber-200 font-semibold"
+                            >Đổi trả</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">Phạm Thu D</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 font-bold text-[11px]"
+                            >Khách trả lời</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">6 giờ trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-300 font-semibold text-[11.5px]"
+                          >
+                            Xử lý
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="waiting-customer"
+                        data-brand="Etsy Global"
+                        data-platform="Shopify"
+                        data-type="Bảo hành"
+                        data-category="Phụ kiện"
+                        data-assignee="Hoàng Quốc E"
+                        data-tag="Thanh toán"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8928</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Bảo hành khóa thắt lưng da bị gãy, chờ khách gửi hóa đơn</span
+                            ><span class="text-slate-600 text-[11px]"
+                              >Đã yêu cầu bổ sung hóa đơn và ảnh tem bảo hành.</span
+                            >
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Đặng Ngọc Hân</span
+                            ><span class="text-slate-500 font-mono text-[11px]">han.dang@gmail.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Etsy Global</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Shopify</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-900"
+                            >Bảo hành</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Phụ kiện</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded text-[10.5px] bg-blue-100 text-blue-900 font-bold"
+                            >Thanh toán</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">Hoàng Quốc E</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold text-[11px]"
+                            >Chờ khách</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">8 giờ trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-300 font-semibold text-[11.5px]"
+                          >
+                            Xử lý
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="closed"
+                        data-brand="Zara Official"
+                        data-platform="Web Portal"
+                        data-type="Tư vấn"
+                        data-category="Áo khoác"
+                        data-assignee="AI Auto Bot"
+                        data-tag="VIP"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8926</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Tư vấn phối áo măng tô với quần tây cho buổi phỏng vấn</span
+                            ><span class="text-slate-600 text-[11px]"
+                              >AI đã trả lời tự động, khách đánh giá hài lòng 5 sao.</span
+                            >
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Tạ Gia Bảo</span
+                            ><span class="text-slate-500 font-mono text-[11px]">bao.ta@gmail.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Zara Official</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Web Portal</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-800"
+                            >Tư vấn</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Áo khoác</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded text-[10.5px] bg-blue-100 text-blue-900 font-bold"
+                            >VIP</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">AI Auto Bot</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-bold text-[11px]"
+                            >Đã đóng</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">12 giờ trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11.5px]"
+                          >
+                            Chi tiết
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="closed"
+                        data-brand="Coolmate"
+                        data-platform="Email"
+                        data-type="Hoàn tiền"
+                        data-category="Áo thun"
+                        data-assignee="Nguyễn Văn A"
+                        data-tag="Thanh toán"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8924</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Hoàn tiền đơn áo thun do khách đổi ý trong 7 ngày</span
+                            ><span class="text-slate-600 text-[11px]"
+                              >Đã hoàn 598.000đ về tài khoản khách, đóng ticket.</span
+                            >
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Cao Thị Nhung</span
+                            ><span class="text-slate-500 font-mono text-[11px]">nhung.cao@gmail.com</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Coolmate</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Email</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-900"
+                            >Hoàn tiền</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Áo thun</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-1.5 py-0.5 rounded text-[10.5px] bg-blue-100 text-blue-900 font-bold"
+                            >Thanh toán</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">Nguyễn Văn A</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-bold text-[11px]"
+                            >Đã đóng</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">18 giờ trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11.5px]"
+                          >
+                            Chi tiết
+                          </button>
+                        </td>
+                      </tr>
+                      <tr
+                        class="ticket-row hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                        data-status="closed"
+                        data-brand="Nike Store VN"
+                        data-platform="Shopify"
+                        data-type="Đổi trả"
+                        data-category="Giày"
+                        data-assignee="AI Auto Bot"
+                        data-tag="Đổi trả"
+                      >
+                        <td class="py-3 px-3 text-center">
+                          <input type="checkbox" class="w-4 h-4 rounded accent-[#162B4D]" />
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="font-mono font-bold text-[#162B4D] text-[12.5px]">#TK-8922</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="font-semibold text-slate-900 text-[13px]"
+                              >Hoàn tất thu hồi và đổi mới giày Pegasus 40 sang size 42.5</span
+                            ><span class="text-slate-500 text-[11px]"
+                              >Khách đã nhận kiện đổi thành công, đánh giá hài lòng 5 sao.</span
+                            >
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="flex flex-col">
+                            <span class="font-semibold text-slate-900">Trần Minh Đức</span
+                            ><span class="text-slate-500 font-mono text-[11px]">duc.tm@fpt.com.vn</span>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                            >Nike Store VN</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Shopify</span></td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-800"
+                            >Đổi trả</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="text-slate-700 font-medium">Giày</span></td>
+                        <td class="py-3 px-3">
+                          <span
+                            class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 font-semibold text-[10.5px]"
+                            >Đổi trả</span
+                          >
+                        </td>
+                        <td class="py-3 px-3"><span class="font-medium text-slate-800">AI Auto Bot</span></td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-bold text-[11px]"
+                            >Đã đóng</span
+                          >
+                        </td>
+                        <td class="py-3 px-3 text-right text-slate-500 text-[11px]">1 ngày trước</td>
+                        <td class="py-3 px-3 text-center sticky right-0 bg-white group-hover:bg-slate-50">
+                          <button
+                            class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11.5px]"
+                          >
+                            Chi tiết
+                          </button>
+                        </td>
+                      </tr>
+                      <tr id="empty-ticket-state" class="hidden">
+                        <td colspan="13" class="py-12 px-4 text-center bg-slate-50/50">
+                          <div class="flex flex-col items-center justify-center max-w-sm mx-auto space-y-3">
+                            <div
+                              class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400"
+                            >
+                              <span class="material-symbols-outlined text-[28px]">inbox</span>
+                            </div>
+                            <div>
+                              <h4 id="empty-state-title" class="text-sm font-bold text-slate-800">
+                                Không có ticket ở trạng thái này
+                              </h4>
+                              <p id="empty-state-desc" class="text-xs text-slate-500 mt-0.5">
+                                Hiện tại không có phiếu hỗ trợ nào phù hợp với bộ lọc đã chọn. Bạn có thể chọn tab khác
+                                hoặc đặt lại bộ lọc.
+                              </p>
+                            </div>
+                            <button
+                              id="btn-empty-reset-filters"
+                              type="button"
+                              class="h-8 px-3.5 rounded-lg bg-[#162B4D] hover:bg-[#10203A] text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs"
+                            >
+                              <span class="material-symbols-outlined text-[16px]">restart_alt</span
+                              ><span class="">Xem tất cả ticket</span>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </main>
+            <main id="wip-main" hidden class="flex-1 overflow-y-auto p-6">
+              <div class="max-w-3xl flex flex-col gap-4">
+                <div class="flex items-center gap-2">
+                  <span
+                    id="wip-uc"
+                    class="font-mono text-[11px] font-bold text-blue-800 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded"
+                  ></span
+                  ><span
+                    id="wip-state"
+                    class="text-[11px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded"
+                  ></span>
+                </div>
+                <h1 id="wip-title" class="text-2xl font-bold text-[#162B4D] tracking-tight"></h1>
+                <p id="wip-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+                <div id="wip-ctx" hidden class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-1">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Ticket đang mở</span>
+                  <div class="flex items-baseline gap-3">
+                    <span id="wip-ctx-code" class="font-mono font-bold text-[#162B4D] text-[13px]"></span
+                    ><span id="wip-ctx-title" class="text-sm font-semibold text-slate-900"></span>
+                  </div>
+                </div>
+                <div
+                  class="bg-white border border-dashed border-slate-300 rounded-xl p-6 flex flex-col gap-1.5 items-start"
+                >
+                  <span class="material-symbols-outlined text-[28px] text-slate-400">design_services</span>
+                  <p class="text-sm font-semibold text-slate-800">Màn hình này chưa được thiết kế</p>
+                  <p class="text-xs text-slate-500">
+                    Người dùng: <span id="wip-actor"></span>. Khi có thiết kế, màn hình sẽ thay thế khung này và giữ
+                    nguyên thanh điều hướng bên trái.
+                  </p>
+                </div>
+                <button
+                  id="wip-back"
+                  type="button"
+                  class="self-start h-9 px-4 rounded-lg bg-[#162B4D] hover:bg-[#10203A] text-white text-xs font-bold flex items-center gap-1.5"
+                >
+                  <span class="material-symbols-outlined text-[17px] text-blue-300">arrow_back</span>Quay lại Hộp thư
+                  Ticket
+                </button>
+              </div>
+            </main>
+            <main id="uc1-main" hidden class="flex-1 min-h-0 flex flex-col">
+              <div class="px-6 pt-4 pb-3 flex items-end justify-between gap-4 shrink-0">
+                <div class="min-w-0 flex-1 flex flex-col gap-1">
+                  <div class="flex items-baseline gap-3 min-w-0">
+                    <span
+                      id="uc1-code"
+                      class="shrink-0 px-2.5 py-0.5 rounded-md border border-blue-200 bg-blue-50 text-blue-800 font-mono font-bold text-[13px] tracking-wide"
+                    ></span>
+                    <h1 id="uc1-title" class="text-xl font-bold text-[#162B4D] tracking-tight truncate"></h1>
+                  </div>
+                  <div class="flex items-center gap-2 min-w-0 flex-wrap text-xs text-slate-600" aria-label="Khách hàng">
+                    <span class="material-symbols-outlined text-[16px] text-slate-400" aria-hidden="true">person</span>
+                    <span id="uc1-cname" class="font-bold text-slate-900"></span>
+                    <span
+                      id="uc1-cbrand"
+                      class="px-2 py-0.5 rounded font-semibold text-slate-800 bg-slate-100 border border-slate-200 text-[11px]"
+                    ></span
+                    ><span
+                      id="uc1-cplat"
+                      class="px-2 py-0.5 rounded font-semibold text-slate-700 bg-slate-50 border border-slate-200 text-[11px]"
+                    ></span>
+                  </div>
+                  <dl
+                    class="flex items-center gap-x-4 gap-y-0.5 min-w-0 flex-wrap text-[11.5px] text-slate-600"
+                    aria-label="Thông tin liên hệ khách"
+                  >
+                    <div class="flex items-center gap-1 min-w-0">
+                      <dt class="flex items-center" title="Email">
+                        <span class="material-symbols-outlined text-[15px] text-slate-400" aria-hidden="true">mail</span
+                        ><span class="sr-only">Email</span>
+                      </dt>
+                      <dd id="uc1-cemail" class="font-mono"></dd>
+                    </div>
+                    <div class="flex items-center gap-1 min-w-0">
+                      <dt class="flex items-center" title="Số điện thoại">
+                        <span class="material-symbols-outlined text-[15px] text-slate-400" aria-hidden="true">call</span
+                        ><span class="sr-only">Số điện thoại</span>
+                      </dt>
+                      <dd id="uc1-cphone" class="font-mono"></dd>
+                    </div>
+                    <div class="flex items-center gap-1 min-w-0">
+                      <dt class="flex items-center" title="Địa chỉ giao hàng">
+                        <span class="material-symbols-outlined text-[15px] text-slate-400" aria-hidden="true"
+                          >location_on</span
+                        ><span class="sr-only">Địa chỉ giao hàng</span>
+                      </dt>
+                      <dd id="uc1-caddr" class="truncate max-w-[520px]"></dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button
+                    id="uc1-assign"
+                    type="button"
+                    class="h-9 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"
+                  >
+                    Giao cho tôi
+                  </button>
+                  <label class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                    >Phụ trách
+                    <select
+                      id="uc1-assignee"
+                      class="h-9 py-0 pl-3 pr-8 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 cursor-pointer"
+                    >
+                      <option>Nguyễn Văn A</option>
+                      <option>Trần Thị B</option>
+                      <option>AI Auto Bot</option>
+                      <option>Chưa gán</option>
+                    </select></label
+                  >
+                  <label class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                    >Tag
+                    <select
+                      id="uc1-tag"
+                      class="h-9 py-0 pl-3 pr-8 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 cursor-pointer"
+                    >
+                      <option>Đổi trả</option>
+                      <option>Khẩn cấp</option>
+                      <option>Thanh toán</option>
+                      <option>VIP</option>
+                    </select></label
+                  >
+                  <label class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                    >Trạng thái
+                    <select
+                      id="uc1-status"
+                      aria-label="Trạng thái ticket"
+                      class="h-9 py-0 pl-3 pr-8 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 cursor-pointer"
+                    >
+                      <option value="new">Mới</option>
+                      <option value="pending-cs">Chờ CS</option>
+                      <option value="processing">Đang xử lý</option>
+                      <option value="customer-replied">Khách trả lời</option>
+                      <option value="waiting-customer">Chờ khách</option>
+                      <option value="closed">Đã đóng</option>
+                    </select></label
+                  >
+                </div>
+              </div>
+
+              <div class="flex-1 min-h-0 flex gap-4 px-6 pb-4">
+                <!-- Khung trái: luồng email (cuộn) + trình soạn ghim phía dưới -->
+                <section class="flex-1 min-w-0 min-h-0 flex flex-col gap-3" aria-label="Luồng email và trình soạn">
+                  <div class="flex-1 min-h-0 bg-white border border-slate-200 rounded-xl flex flex-col">
+                    <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+                      <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Luồng email</h2>
+                      <button
+                        id="uc1-viewall"
+                        type="button"
+                        class="h-7 px-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-[11.5px] font-semibold text-slate-800"
+                        aria-expanded="false"
+                      >
+                        Xem toàn bộ
+                      </button>
+                    </div>
+                    <div class="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-4 flex flex-col gap-3">
+                      <div id="uc1-thread" class="flex flex-col gap-3"></div>
+                      <button
+                        id="uc1-sim"
+                        type="button"
+                        class="self-start h-7 px-3 rounded-lg border border-dashed border-slate-300 text-[11px] font-medium text-slate-500 hover:bg-slate-50"
+                        title="Chỉ dùng để thử luồng: giả lập khách gửi email mới"
+                      >
+                        Mô phỏng: khách trả lời
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="shrink-0 bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3">
+                    <div class="inline-flex self-start rounded-lg bg-slate-100 p-0.5" role="tablist">
+                      <button
+                        id="uc1-tab-reply"
+                        type="button"
+                        role="tab"
+                        aria-selected="true"
+                        class="px-3.5 h-8 rounded-md text-xs font-semibold bg-white text-[#162B4D] shadow-xs"
+                      >
+                        Trả lời
+                      </button>
+                      <button
+                        id="uc1-tab-note"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        class="px-3.5 h-8 rounded-md text-xs font-semibold text-slate-600"
+                      >
+                        Ghi chú nội bộ
+                      </button>
+                    </div>
+
+                    <div id="uc1-reply" class="flex flex-col gap-2.5">
+                      <div class="grid grid-cols-2 gap-3">
+                        <label class="flex items-center gap-2 min-w-0"
+                          ><span class="text-[11px] font-semibold text-slate-600 shrink-0 w-12">Gửi từ</span>
+                          <select
+                            id="uc1-from"
+                            class="flex-1 min-w-0 h-9 py-0 pl-3 pr-8 rounded-lg border border-slate-300 bg-white text-xs text-slate-800 cursor-pointer"
+                          ></select
+                        ></label>
+                        <label class="flex items-center gap-2 min-w-0"
+                          ><span class="text-[11px] font-semibold text-slate-600 shrink-0 w-8">CC</span>
+                          <input
+                            id="uc1-cc"
+                            type="text"
+                            placeholder="email1@..., email2@..."
+                            class="flex-1 min-w-0 h-9 py-0 px-3 rounded-lg border border-slate-300 bg-white text-xs placeholder:text-slate-400"
+                        /></label>
+                      </div>
+                      <div
+                        id="uc1-editor"
+                        contenteditable="true"
+                        role="textbox"
+                        aria-multiline="true"
+                        aria-label="Nội dung trả lời"
+                        data-ph="Soạn nội dung trả lời khách..."
+                        class="min-h-[88px] max-h-[150px] overflow-y-auto rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-[13px] leading-relaxed text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#162B4D] focus:border-[#162B4D]"
+                      ></div>
+                      <span
+                        id="uc1-reply-err"
+                        hidden
+                        role="alert"
+                        class="flex items-center gap-1 text-[11px] font-semibold text-rose-600"
+                      ></span>
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1" role="toolbar" aria-label="Định dạng nội dung">
+                          <button
+                            type="button"
+                            data-fmt="bold"
+                            aria-label="In đậm"
+                            class="w-8 h-8 rounded-md hover:bg-slate-100 flex items-center justify-center text-slate-700"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">format_bold</span>
+                          </button>
+                          <button
+                            type="button"
+                            data-fmt="italic"
+                            aria-label="In nghiêng"
+                            class="w-8 h-8 rounded-md hover:bg-slate-100 flex items-center justify-center text-slate-700"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">format_italic</span>
+                          </button>
+                          <button
+                            type="button"
+                            data-fmt="insertUnorderedList"
+                            aria-label="Danh sách"
+                            class="w-8 h-8 rounded-md hover:bg-slate-100 flex items-center justify-center text-slate-700"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">format_list_bulleted</span>
+                          </button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <div id="uc1-tpl-wrap" class="relative">
+                            <select id="uc1-tpl" aria-label="Câu trả lời mẫu" class="sr-only" tabindex="-1">
+                              <option value="">Câu trả lời mẫu</option>
+                            </select>
+                            <button
+                              id="uc1-tpl-btn"
+                              type="button"
+                              aria-haspopup="listbox"
+                              aria-expanded="false"
+                              class="h-9 pl-3 pr-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs text-slate-800 inline-flex items-center justify-between gap-2 w-[200px]"
+                            >
+                              <span>Câu trả lời mẫu</span
+                              ><span class="material-symbols-outlined text-[18px] text-slate-500" aria-hidden="true"
+                                >expand_less</span
+                              >
+                            </button>
+                            <ul
+                              id="uc1-tpl-list"
+                              role="listbox"
+                              aria-label="Câu trả lời mẫu"
+                              hidden
+                              class="absolute bottom-full right-0 mb-1.5 z-30 w-[320px] max-h-64 overflow-y-auto custom-scrollbar rounded-lg border border-slate-200 bg-white shadow-lg py-1"
+                            ></ul>
+                          </div>
+                          <button
+                            id="uc1-send"
+                            type="button"
+                            class="h-9 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                          >
+                            <span class="material-symbols-outlined text-[17px]">send</span>Trả lời
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div id="uc1-note" hidden class="flex flex-col gap-3">
+                      <textarea
+                        id="uc1-note-text"
+                        rows="3"
+                        placeholder="Nhập nội dung ghi chú (khách không thấy)"
+                        aria-label="Nội dung ghi chú nội bộ"
+                        class="w-full rounded-lg border border-amber-300 bg-amber-50/60 px-3 py-2.5 text-[13px] leading-relaxed text-slate-900 placeholder:text-slate-400 focus:ring-1 focus:ring-amber-500 focus:border-amber-500"
+                      ></textarea>
+                      <span
+                        id="uc1-note-err"
+                        hidden
+                        role="alert"
+                        class="flex items-center gap-1 text-[11px] font-semibold text-rose-600"
+                      ></span>
+                      <div class="flex justify-end">
+                        <button
+                          id="uc1-note-save"
+                          type="button"
+                          class="h-9 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"
+                        >
+                          Lưu
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Khung phải: thông tin khách / đơn hàng / ticket khác (trên) và AI Agent (dưới), mỗi khung cuộn riêng -->
+                <div class="w-[350px] shrink-0 min-h-0 flex flex-col gap-3 pb-14">
+                  <section
+                    class="flex-1 min-h-0 overflow-y-auto custom-scrollbar flex flex-col gap-3 pr-1"
+                    aria-label="Đơn hàng và ticket khác"
+                  >
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3">
+                      <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Đơn hàng</h2>
+                      <form id="uc1-order-form" class="flex items-center gap-1.5">
+                        <input
+                          id="uc1-order-q"
+                          type="text"
+                          placeholder="Tra mã đơn hoặc email"
+                          aria-label="Tra mã đơn hoặc email"
+                          class="flex-1 min-w-0 h-9 py-0 px-3 rounded-lg border border-slate-300 bg-slate-50/60 text-xs placeholder:text-slate-400"
+                        />
+                        <button
+                          type="submit"
+                          aria-label="Tìm kiếm"
+                          class="w-9 h-9 rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]">search</span>
+                        </button>
+                      </form>
+                      <ul id="uc1-orders" class="flex flex-col gap-2"></ul>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3">
+                      <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Ticket khác</h2>
+                      <ul id="uc1-others" class="flex flex-col gap-2"></ul>
+                      <button
+                        id="uc1-merge"
+                        type="button"
+                        disabled
+                        class="self-start h-8 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold inline-flex items-center justify-center"
+                      >
+                        Gộp
+                      </button>
+                    </div>
+                  </section>
+
+                  <section
+                    class="flex-1 min-h-0 bg-white border border-slate-200 rounded-xl flex flex-col"
+                    aria-label="AI Agent"
+                  >
+                    <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+                      <h2
+                        class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                      >
+                        <span class="material-symbols-outlined text-[16px] text-blue-700">smart_toy</span>AI Agent
+                      </h2>
+                      <button
+                        id="uc1-ai-run"
+                        type="button"
+                        class="h-7 px-3 rounded-lg border border-blue-300 bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-800 text-[11.5px] font-semibold inline-flex items-center justify-center"
+                      >
+                        Chạy lại AI
+                      </button>
+                    </div>
+                    <div class="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-4">
+                      <div id="uc1-ai-body" class="flex flex-col gap-3"></div>
+                    </div>
+                    <form id="uc1-ai-form" class="shrink-0 border-t border-slate-100 p-3 flex flex-col gap-1.5">
+                      <label for="uc1-ai-ask" class="text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                        >Nhờ AI chỉnh lại</label
+                      >
+                      <div class="flex items-center gap-1.5">
+                        <input
+                          id="uc1-ai-ask"
+                          type="text"
+                          placeholder="Nhập yêu cầu chỉnh lại nội dung"
+                          class="flex-1 min-w-0 h-9 py-0 px-3 rounded-lg border border-slate-300 bg-slate-50/60 text-xs placeholder:text-slate-400"
+                        />
+                        <button
+                          type="submit"
+                          aria-label="Gửi"
+                          class="w-9 h-9 rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]">send</span>
+                        </button>
+                      </div>
+                    </form>
+                  </section>
+                </div>
+              </div>
+            </main>
+
+            <main id="scr-main" hidden class="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-6">
+              <div id="scr-inner" class="w-full pb-16"></div>
+            </main>
+          </div>
+        </div>
+
+        <div id="chat-fab-wrap" class="absolute right-5 bottom-5 z-20">
+          <button
+            id="chat-fab"
+            type="button"
+            data-act="ai"
+            aria-label="Hỏi AI Agent"
+            title="Hỏi AI Agent"
+            class="chat-fab h-12 px-4 rounded-full bg-[#162B4D] hover:bg-[#20406E] text-white flex items-center justify-center gap-2 border border-blue-400/30 text-[13px] font-bold"
+          >
+            <span class="material-symbols-outlined text-[22px] text-blue-300">smart_toy</span
+            ><span class="fab-label">Hỏi AI Agent</span></button
+          ><button
+            id="chat-fab-x"
+            type="button"
+            aria-label="Ẩn nút Hỏi AI Agent"
+            title="Ẩn nút"
+            class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-white border border-slate-300 text-slate-600 hover:bg-slate-100 flex items-center justify-center shadow"
+          >
+            <span class="material-symbols-outlined text-[14px]">close</span>
+          </button>
+        </div>
+
+        <div
+          id="ai-chat"
+          hidden
+          role="dialog"
+          aria-label="Hỏi AI Agent"
+          class="chat-panel absolute right-5 bottom-5 z-30 w-[400px] max-w-[calc(100%-40px)] h-[640px] max-h-[calc(100%-40px)] flex flex-col bg-white rounded-2xl border border-slate-300 overflow-hidden"
+        >
+          <div
+            class="shrink-0 bg-gradient-to-r from-[#162B4D] to-[#20406E] text-white px-4 py-3 flex items-center gap-3"
+          >
+            <div
+              class="relative w-9 h-9 rounded-xl bg-[#20406E] border border-blue-400/30 flex items-center justify-center shrink-0"
+            >
+              <span class="material-symbols-outlined text-[22px] text-blue-300">smart_toy</span>
+              <span
+                class="absolute -right-0.5 -bottom-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#162B4D]"
+              ></span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2"><h2 class="font-bold text-sm tracking-tight">AI Agent</h2></div>
+              <p class="text-[11px] text-slate-300 truncate">Hỏi đáp dữ liệu ticket toàn hệ thống</p>
+            </div>
+            <button
+              id="chat-new"
+              type="button"
+              title="Cuộc trò chuyện mới"
+              aria-label="Cuộc trò chuyện mới"
+              class="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-slate-200"
+            >
+              <span class="material-symbols-outlined text-[19px]">add_comment</span>
+            </button>
+            <button
+              id="chat-close"
+              type="button"
+              title="Đóng"
+              aria-label="Đóng khung chat"
+              class="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-slate-200"
+            >
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <div
+            class="shrink-0 px-4 py-2 bg-slate-50 border-b border-slate-200 flex items-center gap-2 text-[11px] text-slate-600"
+          >
+            <span class="material-symbols-outlined text-[15px] text-blue-700">database</span>
+            <span id="chat-scope">Phạm vi: toàn bộ ticket trong Hộp thư</span>
+          </div>
+          <div
+            id="chat-body"
+            class="flex-1 min-h-0 overflow-y-auto custom-scrollbar px-4 py-4 flex flex-col gap-3 bg-[#F8FAFC]"
+          ></div>
+          <form
+            id="chat-form"
+            autocomplete="off"
+            class="shrink-0 border-t border-slate-200 bg-white p-3 flex flex-col gap-2"
+          >
+            <button
+              id="chat-ctx"
+              type="button"
+              hidden
+              class="self-start max-w-full flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-[11px] font-semibold hover:bg-blue-100"
+            >
+              <span class="material-symbols-outlined text-[14px]">auto_awesome</span
+              ><span id="chat-ctx-text" class="truncate"></span>
+            </button>
+            <div class="flex items-end gap-2">
+              <textarea
+                id="chat-input"
+                rows="1"
+                placeholder="Hỏi về ticket, brand, nhân viên..."
+                aria-label="Nội dung câu hỏi"
+                class="flex-1 min-w-0 resize-none rounded-xl border border-slate-300 bg-slate-50/60 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:ring-1 focus:ring-[#162B4D] focus:border-[#162B4D]"
+              ></textarea>
+              <button
+                id="chat-send"
+                type="submit"
+                aria-label="Gửi"
+                class="w-9 h-9 rounded-xl bg-[#162B4D] hover:bg-[#10203A] disabled:opacity-40 text-white flex items-center justify-center shrink-0"
+              >
+                <span class="material-symbols-outlined text-[18px]">send</span>
+              </button>
+            </div>
+            <p class="text-[10px] leading-snug text-slate-400">
+              Enter để gửi, Shift+Enter xuống dòng. AI có thể sai, hãy đối chiếu với ticket gốc.
+            </p>
+          </form>
+        </div>
+      </section>
+    </div>
+    <div id="toast" hidden role="status" class="opacity-0"></div>
+    <script src="js/inbox-filter.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

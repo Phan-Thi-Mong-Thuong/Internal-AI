@@ -1,0 +1,16 @@
+{
+  "name": "ticket-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ticket HUB - front-end prototype (HTML/Tailwind/JS thu\u1ea7n)",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/input.css -o css/tailwind.generated.css",
+    "watch:css": "tailwindcss -c tailwind.config.js -i src/input.css -o css/tailwind.generated.css --watch",
+    "serve": "npx serve ."
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.11",
+    "tailwindcss": "^3.4.17"
+  }
+}
