@@ -1,6 +1,6 @@
 # Internal Helpdesk AI 
 
-Mã nguồn giao diện quản lý ticket nội bộ, bản cập nhật ngày **25/11/2026**. Dùng **HTML, CSS, JavaScript thuần** và server **Node.js** chuẩn để chạy local hoặc triển khai bằng Docker trên Railway. Không cần ChatGPT Sites để chạy bộ source này.
+Mã nguồn giao diện quản lý ticket nội bộ. Dùng **HTML, CSS, JavaScript thuần** và server **Node.js** chuẩn để chạy local hoặc triển khai bằng Docker trên Railway.
 
 > **Trạng thái:** frontend prototype có thể tương tác. Server đi kèm chỉ phục vụ file giao diện và kiểm tra sức khỏe; chưa có backend nghiệp vụ, database, xác thực an toàn, gửi/nhận email hay kết nối AI thật. Deploy lên Railway không tự biến các chức năng mô phỏng thành dịch vụ thật.
 
