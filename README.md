@@ -1,4 +1,4 @@
-# Internal Helpdesk AI — Ticket HUB
+# Internal Helpdesk AI 
 
 Mã nguồn giao diện quản lý ticket nội bộ, bản cập nhật ngày **25/11/2026**. Dùng **HTML, CSS, JavaScript thuần** và server **Node.js** chuẩn để chạy local hoặc triển khai bằng Docker trên Railway. Không cần ChatGPT Sites để chạy bộ source này.
 
