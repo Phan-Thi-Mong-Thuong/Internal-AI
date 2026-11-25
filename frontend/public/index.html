@@ -383,9 +383,6 @@
                   </button>
                 </form>
               </div>
-              <p class="text-center text-[11px] text-slate-400 pt-6 leading-relaxed">
-                Bản demo, tài khoản: <span class="font-mono">admin</span> / mật khẩu <span class="font-mono">1234</span>
-              </p>
             </div>
           </div>
         </main>
@@ -517,14 +514,21 @@
             <header
               class="h-14 bg-white border-b border-slate-200 px-6 flex items-center justify-between shrink-0 shadow-xs z-20"
             >
-              <div class="flex items-center gap-2 text-xs font-medium text-slate-600">
+              <div class="admin-breadcrumb flex items-center gap-2 text-xs font-medium text-slate-600">
                 <span class="text-slate-400">Hệ thống</span>
                 <span class="material-symbols-outlined text-[14px] text-slate-400">chevron_right</span>
                 <span class="text-[#162B4D] font-semibold">Hộp thư</span>
                 <span class="material-symbols-outlined text-[14px] text-slate-400">chevron_right</span>
                 <span class="text-[#162B4D] font-semibold">Quản lý Ticket</span>
               </div>
-              <div class="flex items-center gap-3">
+              <div class="staff-brand staff-only" aria-label="Internal Helpdesk AI">
+                <span class="staff-brand-icon material-symbols-outlined" aria-hidden="true">support_agent</span>
+                <div class="staff-brand-copy">
+                  <span class="staff-system-name">Internal Helpdesk AI</span>
+                  <span class="staff-section-name">Hộp thư hỗ trợ</span>
+                </div>
+              </div>
+              <div class="header-account flex items-center gap-3">
                 <div class="flex items-center gap-2">
                   <div
                     id="hdr-av"
@@ -532,8 +536,15 @@
                   >
                     NA
                   </div>
-                  <span id="hdr-name" class="text-xs font-semibold text-slate-800">Nguyễn Văn A</span>
+                  <div class="header-account-copy">
+                    <span id="hdr-name" class="text-xs font-semibold text-slate-800">Nguyễn Văn A</span>
+                    <span class="staff-role staff-only">Nhân viên</span>
+                  </div>
                 </div>
+                <button id="header-logout" type="button" class="staff-only staff-logout">
+                  <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+                  <span>Đăng xuất</span>
+                </button>
               </div>
             </header>
 

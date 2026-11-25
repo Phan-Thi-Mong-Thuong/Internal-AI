@@ -35,27 +35,46 @@
   color-scheme: light;
 }
 /* Giao diện Stitch là Light Mode cố định (PRD mục 5), nên trang không có bản tối */
+html {
+  width: 100%;
+  height: 100%;
+}
 body {
   margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   background: var(--bg);
   color: var(--ink);
   font-family: "Geist", "Plus Jakarta Sans", system-ui, sans-serif;
-  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 16px;
+  padding: 0;
 }
 #app {
-  height: calc(100vh - 32px);
-  min-height: 620px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow-x: auto;
-  overflow-y: hidden;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
   background: #fff;
   position: relative;
 }
 #view-inbox {
-  min-width: 1100px;
+  width: 100%;
+  min-width: 0;
   height: 100%;
+}
+#view-inbox > div,
+#view-inbox > div > div {
+  min-height: 0;
+}
+#view-inbox aside > div:first-child {
+  overflow-y: auto;
+}
+#view-inbox main {
+  min-width: 0;
+  min-height: 0;
 }
 #view-login {
   height: 100%;
@@ -164,6 +183,8 @@ a.bg-blue-600:hover,
   white-space: nowrap;
 }
 aside {
+  position: relative;
+  overflow: visible;
   transition: width 0.18s ease;
 }
 aside.sb-min {
@@ -313,4 +334,195 @@ aside.sb-min .sb-logout {
     "wght" 400,
     "GRAD" 0,
     "opsz" 24;
+}
+
+/* Keep the sidebar control on its outside edge in either width. */
+.sidebar-edge-toggle {
+  position: absolute;
+  top: 22px;
+  right: -14px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #d5dbe6;
+  border-radius: 50%;
+  background: #fff;
+  color: #64748b;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+  cursor: pointer;
+}
+.sidebar-edge-toggle:hover {
+  background: #eff6ff;
+  color: #162b4d;
+  border-color: #b8c4d9;
+}
+.sidebar-edge-toggle:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* Match the trigger, expanding only to fit a full option and its checkmark. */
+#multi-filter-toolbar .filter-dropdown-group {
+  min-width: 0;
+}
+#multi-filter-toolbar .filter-menu {
+  left: 0;
+  right: auto;
+  width: max-content;
+  min-width: 100%;
+  max-width: calc(100vw - 16px);
+  overflow-x: auto;
+}
+#multi-filter-toolbar .filter-option {
+  gap: 0.375rem;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+#multi-filter-toolbar .filter-option .check-icon {
+  flex-shrink: 0;
+  width: 15px;
+  margin-left: 8px;
+}
+#multi-filter-toolbar .filter-option .check-icon.hidden {
+  display: inline-block;
+  visibility: hidden;
+}
+
+/* Staff work directly in the inbox, with identity and sign-out in the top bar. */
+.staff-only {
+  display: none;
+}
+.staff-workspace aside,
+.staff-workspace .admin-breadcrumb {
+  display: none;
+}
+.staff-workspace .staff-only {
+  display: flex;
+}
+.staff-workspace header {
+  height: 52px;
+  min-height: 52px;
+  padding-block: 8px;
+  gap: 20px;
+  padding-inline: clamp(16px, 2vw, 32px);
+  background: #132645;
+  color: #fff;
+  border-bottom-color: #1c375f;
+  box-shadow: 0 2px 8px rgba(19, 38, 69, 0.12);
+}
+.staff-brand {
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.staff-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #20406e;
+  color: #bfdbfe;
+  border: 1px solid #365887;
+  font-size: 24px;
+}
+.staff-brand-copy,
+.staff-workspace .header-account-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.staff-system-name {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.staff-section-name,
+.staff-role {
+  color: #cbd5e1;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.staff-workspace .header-account {
+  flex-shrink: 0;
+  gap: 24px;
+}
+.staff-workspace #hdr-name {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.staff-workspace #hdr-av {
+  width: 36px;
+  height: 36px;
+  background: #20406e;
+  color: #fff;
+  border: 1px solid #42628c;
+}
+.staff-logout {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #42628c;
+  border-radius: 9px;
+  background: #1c375f;
+  color: #f1f5f9;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.staff-logout .material-symbols-outlined {
+  font-size: 18px;
+}
+.staff-logout:hover {
+  color: #fff;
+  background: #20406e;
+  border-color: #60a5fa;
+}
+.staff-logout:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .staff-workspace header {
+    height: auto;
+    min-height: 52px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 8px;
+  }
+  .staff-workspace .header-account {
+    gap: 12px;
+    margin-left: auto;
+  }
+}
+
+/* The employee information bar always uses the compact layout. */
+.staff-workspace .staff-section-name,
+.staff-workspace .staff-role {
+  display: none;
+}
+.staff-workspace .staff-brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  font-size: 21px;
+}
+.staff-workspace #hdr-av {
+  width: 30px;
+  height: 30px;
+}
+.staff-workspace .staff-logout {
+  min-height: 32px;
+  padding-block: 5px;
 }

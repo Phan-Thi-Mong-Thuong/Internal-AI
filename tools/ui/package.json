@@ -1,0 +1,15 @@
+{
+  "name": "internal-ai-ui-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ticket HUB - front-end prototype (HTML/Tailwind/JS thuần)",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/input.css -o ../../frontend/public/css/tailwind.generated.css",
+    "watch:css": "npm run build:css -- --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.11",
+    "tailwindcss": "^3.4.17"
+  }
+}

@@ -164,16 +164,19 @@
       $("#error-banner").classList.add("hidden");
     });
   });
-  logoutLink.addEventListener("click", function (e) {
+  function logout(e) {
     e.preventDefault();
     loggedIn = false;
     curUser = null;
+    vInbox.classList.remove("staff-workspace");
     resetFab();
     $("#login-form").reset();
     $("#error-banner").classList.add("hidden");
     $("#logout-note").classList.remove("hidden");
     go("login");
-  });
+  }
+  logoutLink.addEventListener("click", logout);
+  $("#header-logout").addEventListener("click", logout);
   // ----- Bộ lọc thả xuống
   var filterNames = {};
   var groups = $$(".filter-dropdown-group");
@@ -230,6 +233,25 @@
     $(".dropdown-arrow", g).classList.toggle("hidden", on);
     window.__tf.set(k, v);
   }
+  function fitFilterMenu(g) {
+    var m = $(".filter-menu", g);
+    if (m.classList.contains("hidden")) return;
+    m.style.left = "0px";
+    var rect = m.getBoundingClientRect();
+    var edge = document.documentElement.clientWidth - 8;
+    var offset = Math.min(0, edge - rect.right);
+    offset = Math.max(offset, 8 - rect.left);
+    m.style.left = offset + "px";
+  }
+  window.addEventListener("resize", function () {
+    groups.forEach(fitFilterMenu);
+  });
+  if (typeof ResizeObserver !== "undefined") {
+    var filterResizeObserver = new ResizeObserver(function () {
+      groups.forEach(fitFilterMenu);
+    });
+    groups.forEach(function (g) { filterResizeObserver.observe(g); });
+  }
   groups.forEach(function (g) {
     $(".filter-btn", g).addEventListener("click", function (e) {
       e.stopPropagation();
@@ -237,6 +259,7 @@
         open = m.classList.contains("hidden");
       closeMenus(g);
       m.classList.toggle("hidden", !open);
+      if (open) fitFilterMenu(g);
       $(".dropdown-arrow", g).classList.toggle("rotate-180", open);
     });
     $$(".filter-option", g).forEach(function (o) {
@@ -5545,7 +5568,7 @@
     return !curUser || curUser.role !== "Nhân viên";
   }
   function allowed(r) {
-    return r === "login" || r === "inbox" || r === "UC_1" || isLead() || r === "9.3";
+    return r === "login" || r === "inbox" || r === "UC_1" || isLead();
   }
   function authUser(email, pw) {
     var q = String(email).trim().toLowerCase(),
@@ -5565,6 +5588,7 @@
     curUser = u;
     ME = u ? u.name : ME;
     if (!u) return;
+    vInbox.classList.toggle("staff-workspace", u.role === "Nhân viên");
     $("#hdr-av").textContent = ini(u.name);
     $("#hdr-name").textContent = u.name;
     $("#side-av").textContent = ini(u.name);
@@ -6027,7 +6051,7 @@
     });
     var b = h(
       "button",
-      "w-8 h-8 rounded-full border border-slate-600/70 text-slate-300 hover:text-white hover:bg-[#1C375F] flex items-center justify-center shrink-0",
+      "sidebar-edge-toggle",
     );
     b.type = "button";
     b.id = "sb-toggle";
@@ -6038,13 +6062,13 @@
       b.title = min ? "Mở rộng thanh bên" : "Thu gọn thanh bên";
       b.innerHTML =
         '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">' +
-        (min ? "left_panel_open" : "left_panel_close") +
+        (min ? "chevron_right" : "chevron_left") +
         "</span>";
     }
     b.addEventListener("click", function () {
       paint(!as.classList.contains("sb-min"));
     });
-    hd.appendChild(b);
+    as.appendChild(b);
     paint(false);
   })();
 
