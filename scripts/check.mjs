@@ -17,6 +17,7 @@ for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
 }
 assert.ok(!html.includes('Bản demo, tài khoản:'));
 assert.ok(!html.includes('staff-header-toggle'));
+assert.ok(html.includes('id="uc1-back-btn"'), 'Ticket detail needs a back button for staff');
 const app = readFileSync('frontend/public/js/app.js', 'utf8');
 const policy = app.match(/  function isLead\(\) \{[\s\S]*?(?=  function authUser)/)[0];
 const ctx = { curUser: { role: 'Nhân viên' } };
