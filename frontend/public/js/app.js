@@ -1691,6 +1691,9 @@
         go("inbox");
       }
     });
+    $("#uc1-back-btn").addEventListener("click", function () {
+      if (route === "UC_1") go("inbox");
+    });
     window.addEventListener("resize", placeFab);
     $("#sb-toggle") &&
       $("#sb-toggle").addEventListener("click", function () {
