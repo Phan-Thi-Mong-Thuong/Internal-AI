@@ -527,35 +527,32 @@ aside.sb-min .sb-logout {
   padding-block: 5px;
 }
 
-/* Staff: back button on the ticket detail screen (admin keeps the breadcrumb link). */
-.uc1-backbar {
-  padding: 12px 24px 0;
+/* Staff: breadcrumb "Hộp thư > #TK-xxxx" on the ticket detail screen (admin keeps the header breadcrumb). */
+.uc1-crumb {
+  align-items: center;
+  gap: 4px;
   flex-shrink: 0;
-  align-items: center;
+  align-self: center;
 }
-.uc1-back-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px 6px 8px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: #fff;
+.uc1-crumb-link {
+  padding: 0;
+  border: 0;
+  background: none;
   color: #162b4d;
   font-size: 13px;
   font-weight: 600;
-  line-height: 1.2;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s;
 }
-.uc1-back-btn .material-symbols-outlined {
-  font-size: 18px;
+.uc1-crumb-link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
 }
-.uc1-back-btn:hover {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
-}
-.uc1-back-btn:focus-visible {
+.uc1-crumb-link:focus-visible {
   outline: 2px solid #93c5fd;
   outline-offset: 2px;
+  border-radius: 4px;
+}
+.uc1-crumb-sep {
+  font-size: 18px;
+  color: #94a3b8;
 }
